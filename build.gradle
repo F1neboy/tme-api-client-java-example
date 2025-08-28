@@ -16,17 +16,23 @@ apply plugin: 'application'
 repositories {
     // Use jcenter for resolving your dependencies.
     // You can declare any Maven/Ivy/file repository here.
-    jcenter()
-    maven { url 'http://repo1.maven.org/maven2' }
+    // jcenter()
+    // maven { url 'https://repo1.maven.org/maven2' }
+    mavenCentral()
 }
 
 dependencies {
     // This dependency is found on compile classpath of this component and consumers.
-    compile 'com.google.guava:guava:20.0'
+    // compile 'com.google.guava:guava:20.0'
     // https://mvnrepository.com/artifact/org.apache.httpcomponents/httpclient
-    compile group: 'org.apache.httpcomponents', name: 'httpclient', version: '4.5'
+    // compile group: 'org.apache.httpcomponents', name: 'httpclient', version: '4.5'
     // Use JUnit test framework
-    testCompile 'junit:junit:4.12'
+    // testCompile 'junit:junit:4.12'
+
+    implementation 'com.google.guava:guava:20.0'
+    implementation 'org.json:json:20250517'
+    implementation 'org.apache.httpcomponents:httpclient:4.5.14'
+    testImplementation 'junit:junit:4.13.2'
 }
 
 jar {
@@ -36,4 +42,16 @@ jar {
 }
 
 // Define the main class for the application
-mainClassName = 'tme.App'
+// mainClassName = 'tme.App'
+application {
+    mainClass = 'tme.App'
+}
+
+tasks.register('runTests', JavaExec) {
+    group = 'application'
+    description = 'test'
+    
+    mainClass.set('tme.TestService')
+    // main = 'tme.TestService'
+    classpath = sourceSets.main.runtimeClasspath
+}

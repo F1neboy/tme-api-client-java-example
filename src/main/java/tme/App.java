@@ -16,7 +16,7 @@ public class App {
     private static final String apiActionUrl = "https://api.tme.eu/Products/GetPrices.json"; // or .xml
 
     public static void main(String[] args) {
-        try {
+        // try {
             Map<String, String> params = new TreeMap<>(); // Because we needs sorted parameters
             params.put("Token", token);
             params.put("SymbolList[0]", "1N4007-DC");
@@ -26,12 +26,13 @@ public class App {
 
             String signature = SignatureService.signature(apiActionUrl, secret, params);
             params.put("ApiSignature", signature);
+            System.out.println(signature);
 
-            String response = HttpService.sendPost(new URL(apiActionUrl), params);
-            System.out.println(response);
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
+            // String response = HttpService.sendPost(new URL(apiActionUrl), params);
+            // System.out.println(response);
+        // } catch (IOException e) {
+            // e.printStackTrace();
+        // }
     }
 
 }
